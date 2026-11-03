@@ -157,9 +157,9 @@ Wanneer je weigert, kun je Party Island gewoon blijven gebruiken.
 
 Je kunt je keuze later wijzigen via **Gegevens beheren** in de app.
 
-Wanneer je toestemming intrekt, stoppen we met het verzamelen van nieuwe analyticsgegevens. Eerder verzonden gegevens kunnen nog bij PostHog aanwezig zijn totdat ze worden verwijderd of de bewaartermijn is verstreken.
+Wanneer je toestemming intrekt, stoppen we met het verzamelen van nieuwe analyticsgegevens. In uitzonderlijke gevallen kan een gebeurtenis die op het moment van intrekken al klaarstond om te worden verzonden, daarna nog aankomen. Eerder verzonden gegevens kunnen nog bij PostHog aanwezig zijn totdat ze worden verwijderd of de bewaartermijn is verstreken.
 
-Je kunt contact met ons opnemen als je wilt dat we eerder verzamelde gegevens onderzoeken of verwijderen.
+Je kunt contact met ons opnemen als je wilt dat we eerder verzamelde gegevens onderzoeken en, voor zover technisch mogelijk, verwijderen.
 
 ## 4. In-app aankopen
 
