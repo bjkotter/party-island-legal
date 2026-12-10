@@ -1,4 +1,4 @@
-/* Party Island: rustige tropische kleuren, geen externe fonts, geen scripts. */
+/* Party Island: rustige tropische kleuren, geen externe fonts. Alleen de privacypagina heeft een klein inline script voor de taalkeuze. */
 :root {
   --sand: #fff7ea;
   --paper: #ffffff;
@@ -7,6 +7,9 @@
   --turq: #1d8f8a;
   --turq-dark: #146d69;
   --coral: #e8604f;
+  /* Donkerder koraal voor tekst en knoppen: wit op #c2412e = 5,1:1 (WCAG AA), hover #a8331f = 6,7:1. */
+  --coral-dark: #c2412e;
+  --coral-darker: #a8331f;
   --palm: #2c7a58;
   --plum: #6a3f8f;
   --line: #efe4d2;
@@ -22,7 +25,7 @@ body {
   line-height: 1.65;
 }
 a { color: var(--turq-dark); text-underline-offset: 2px; }
-a:hover { color: var(--coral); }
+a:hover { color: var(--coral-dark); }
 .site-header {
   background: linear-gradient(135deg, var(--turq) 0%, var(--palm) 100%);
   color: #fff;
@@ -31,6 +34,30 @@ a:hover { color: var(--coral); }
   border-bottom-right-radius: 28px;
 }
 .site-header .inner { max-width: 760px; margin: 0 auto; }
+/* Taalkeuze bovenaan: Nederlands | English. Grote tikvlakken, de actieve taal gevuld. */
+.lang-switch {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 2px;
+  margin: -8px 0 14px;
+  font-size: 1rem;
+  font-weight: 700;
+}
+.lang-switch span { color: rgba(255, 255, 255, 0.85); padding: 0 6px; }
+.lang-switch a {
+  display: inline-block;
+  min-height: 44px;
+  line-height: 24px;
+  padding: 10px 16px;
+  border-radius: 999px;
+  background: #fff;
+  color: var(--turq-dark);
+  text-decoration: none;
+}
+.lang-switch a:hover { color: var(--coral-dark); }
+.lang-switch a[aria-current="page"] { background: var(--ink); color: #fff; text-decoration: underline; text-underline-offset: 4px; }
+.lang-switch a:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
 .brand { font-size: 1.9rem; font-weight: 800; letter-spacing: 0.01em; margin: 0; }
 .brand a { color: #fff; text-decoration: none; }
 .tagline { margin: 6px 0 0; opacity: 0.92; }
@@ -46,7 +73,7 @@ main { max-width: 760px; margin: -18px auto 0; padding: 0 16px 40px; }
 .card h2 { margin-top: 0; color: var(--turq-dark); }
 .button {
   display: inline-block;
-  background: var(--coral);
+  background: var(--coral-dark);
   color: #fff;
   text-decoration: none;
   font-weight: 700;
@@ -54,7 +81,8 @@ main { max-width: 760px; margin: -18px auto 0; padding: 0 16px 40px; }
   padding: 12px 22px;
   margin-top: 8px;
 }
-.button:hover { background: #cf4d3d; color: #fff; }
+.button:hover { background: var(--coral-darker); color: #fff; }
+.button:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
 article h1 { font-size: 2rem; line-height: 1.2; margin: 0 0 8px; color: var(--plum); }
 article h2 { font-size: 1.35rem; line-height: 1.3; margin: 2.2em 0 0.4em; color: var(--turq-dark); padding-top: 0.4em; border-top: 1px solid var(--line); }
 article h3 { font-size: 1.1rem; margin: 1.6em 0 0.3em; color: var(--palm); }
@@ -73,7 +101,7 @@ nav.toc li { margin: 0.15em 0; break-inside: avoid; }
   article h1 { font-size: 1.65rem; }
 }
 @media print {
-  .site-header, nav.toc, .site-footer { display: none; }
+  .site-header, nav.toc, .lang-switch, .site-footer { display: none; }
   body { background: #fff; }
   .card { box-shadow: none; border: 0; padding: 0; }
 }

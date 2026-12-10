@@ -2,11 +2,11 @@
 """Bouwt de statische website uit de Markdown-brontekst. Alleen standaardbibliotheek, geen externe afhankelijkheden.
 
 Gebruik:
-    python3 tools/build.py            # bouwt index.html, 404.html en privacy/index.html (NL)
-    python3 tools/build.py --check    # bouwt en controleert dat HTML en Markdown inhoudelijk gelijk zijn
+    python3 tools/build.py            # bouwt index.html, 404.html, privacy/index.html (NL) en privacy/en/index.html (EN)
+    python3 tools/build.py --check    # bouwt en controleert: HTML gelijk aan Markdown, en NL en EN even groot van opbouw
 
-Een Engelse versie toevoegen: zet `privacy-policy-en.md` in de hoofdmap en voeg onder LANGS een `en`-blok toe
-(zie README.md). De uitvoer komt dan in `privacy/en/index.html`.
+Taalkeuze (zie README.md): /privacy/ is Nederlands, /privacy/en/ is Engels. Een klein inline script kiest bij /privacy/ zonder
+taalparameter de taal van de browser (Nederlands bij nl, anders Engels) en volgt ?lang=nl of ?lang=en. Geen cookies, geen opslag.
 """
 import html
 import re
@@ -31,7 +31,62 @@ LANGS = {
         "back": "Naar de startpagina",
         "footer": "Uitgever: PartyIslandNL, Nederland. Privacyvragen: ",
         "email": "partyislandnl@gmail.com",
+        "switch_label": "Taal / Language",
+        # Links van de taalkeuze, gezien vanuit deze pagina. ?lang=nl is een expliciete keuze: dan geen automatische doorverwijzing.
+        "href_nl": "./?lang=nl",
+        "href_en": "en/",
+        "script": "nl",
     },
+    "en": {
+        "md": "privacy-policy-en.md",
+        "out": "privacy/en/index.html",
+        "css": "../../style.css",
+        "home": "../../",
+        "html_lang": "en",
+        "title": "Party Island Privacy Policy",
+        "description": "The privacy policy of the Party Island app: which data the app uses, what is stored locally and which choices you have.",
+        "toc": "Contents",
+        "brand_tag": "Party games for friends and family",
+        "back": "Back to the home page",
+        "footer": "Publisher: PartyIslandNL, the Netherlands. Privacy questions: ",
+        "email": "partyislandnl@gmail.com",
+        "switch_label": "Language / Taal",
+        "href_nl": "../?lang=nl",
+        "href_en": "./",
+        "script": "en",
+    },
+}
+
+SITE = "https://bjkotter.github.io/party-island-legal"
+
+# Taalkeuze zonder cookies of opslag. Staat in <head>, zodat er geen flits van de verkeerde taal is. Zonder JavaScript blijft
+# elke pagina gewoon leesbaar en is de andere taal bereikbaar via de taalkeuze bovenaan.
+SCRIPTS = {
+    # /privacy/: ?lang=nl blijft Nederlands. ?lang=en (of een andere waarde) gaat naar Engels. Zonder parameter: Nederlands als de
+    # eerste browsertaal Nederlands is, anders Engels.
+    "nl": """<script>
+(function () {
+  try {
+    var m = /[?&]lang=([^&#]*)/i.exec(location.search);
+    var lang = m ? decodeURIComponent(m[1]).toLowerCase() : "";
+    if (lang === "nl") return;
+    if (!lang) {
+      var prefs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ""];
+      if (String(prefs[0] || "").toLowerCase().slice(0, 2) === "nl") return;
+    }
+    location.replace("en/" + location.hash);
+  } catch (e) {}
+})();
+</script>""",
+    # /privacy/en/: altijd Engels, behalve bij ?lang=nl (dan naar de Nederlandse pagina, als expliciete keuze).
+    "en": """<script>
+(function () {
+  try {
+    var m = /[?&]lang=([^&#]*)/i.exec(location.search);
+    if (m && decodeURIComponent(m[1]).toLowerCase() === "nl") location.replace("../?lang=nl" + location.hash);
+  } catch (e) {}
+})();
+</script>""",
 }
 
 EMAIL = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}")
@@ -117,9 +172,14 @@ PAGE = """<!doctype html>
 <title>{title}</title>
 <meta name="description" content="{description}">
 <link rel="stylesheet" href="{css}">
+<link rel="alternate" hreflang="nl" href="{site}/privacy/">
+<link rel="alternate" hreflang="en" href="{site}/privacy/en/">
+<link rel="alternate" hreflang="x-default" href="{site}/privacy/">
+{script_html}
 </head>
 <body>
 <header class="site-header"><div class="inner">
+<nav class="lang-switch" aria-label="{switch_label}"><a href="{href_nl}" lang="nl" hreflang="nl"{cur_nl}>Nederlands</a><span aria-hidden="true">|</span><a href="{href_en}" lang="en" hreflang="en"{cur_en}>English</a></nav>
 <p class="brand"><a href="{home}">Party Island</a></p>
 <p class="tagline">{brand_tag}</p>
 </div></header>
@@ -157,7 +217,7 @@ HOME = """<!doctype html>
 <div class="card">
 <h2>Welkom bij Party Island</h2>
 <p>Party Island is een mobiele app waarmee je samen met vrienden en familie verschillende partygames kunt spelen. Op deze pagina vind je de officiële juridische informatie over de app.</p>
-<p><a class="button" href="privacy/">Privacybeleid (Nederlands)</a></p>
+<p><a class="button" href="privacy/?lang=nl" lang="nl">Privacybeleid (Nederlands)</a> <a class="button" href="privacy/en/" lang="en">Privacy policy (English)</a></p>
 <p>Vragen over privacy? Mail naar <a href="mailto:partyislandnl@gmail.com">partyislandnl@gmail.com</a>.</p>
 </div>
 </main>
@@ -228,7 +288,17 @@ def build(lang: str) -> dict:
     article, toc = convert(md)
     toc_items = "\n".join(f'<li><a href="#{hid}">{html.escape(re.sub(r"^\d+\.\s*", "", t), quote=False)}</a></li>' for hid, t in toc)
     toc_html = f'<nav class="toc" aria-label="{cfg["toc"]}"><strong>{cfg["toc"]}</strong>\n<ol>\n{toc_items}\n</ol></nav>'
-    page = PAGE.format(toc_html=toc_html, article=article, **{k: html.escape(v, quote=True) if k in ("title", "description") else v for k, v in cfg.items() if k not in ("md", "out")})
+    cur = ' aria-current="page"'
+    fields = {k: html.escape(v, quote=True) if k in ("title", "description") else v for k, v in cfg.items() if k not in ("md", "out", "script")}
+    page = PAGE.format(
+        toc_html=toc_html,
+        article=article,
+        site=SITE,
+        script_html=SCRIPTS[cfg["script"]],
+        cur_nl=cur if lang == "nl" else "",
+        cur_en=cur if lang == "en" else "",
+        **fields,
+    )
     out = ROOT / cfg["out"]
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(page, encoding="utf-8")
@@ -247,13 +317,45 @@ def check(lang: str, built: dict) -> None:
     print(f"[{lang}] HTML en Markdown zijn inhoudelijk gelijk ({len(md_text.split())} woorden).")
 
 
+def shape(md: str) -> dict:
+    """Opbouw van een beleidstekst: aantallen koppen, lijstpunten, alinea's, vetgedrukte delen, links en e-mailadressen."""
+    lines = md.splitlines()
+    return {
+        "hoofdstukken (##)": sum(l.startswith("## ") for l in lines),
+        "subkoppen (###)": sum(l.startswith("### ") for l in lines),
+        "lijstpunten": sum(l.startswith("- ") for l in lines),
+        "genummerde punten": sum(bool(re.match(r"^\d+\.\s", l)) for l in lines),
+        "alinea's": sum(1 for l in lines if l.strip() and not re.match(r"^(#|- |\d+\.\s)", l)),
+        "vet": md.count("**"),
+        "links": len(URL.findall(md)),
+        "e-mailadressen": len(EMAIL.findall(md)),
+    }
+
+
+def check_parity(built_by_lang: dict) -> None:
+    """De vertalingen moeten even groot zijn van opbouw: zo valt een vergeten alinea, lijstpunt of hoofdstuk direct op."""
+    shapes = {lang: shape(b["md"]) for lang, b in built_by_lang.items()}
+    base_lang, base = next(iter(shapes.items()))
+    for lang, sh in shapes.items():
+        diffs = [f"{k}: {base_lang}={base[k]}, {lang}={sh[k]}" for k in base if base[k] != sh[k]]
+        if diffs:
+            raise SystemExit(f"[{lang}] opbouw wijkt af van [{base_lang}]:\n  " + "\n  ".join(diffs))
+    if base["hoofdstukken (##)"] != 15:
+        raise SystemExit(f"Verwacht 15 hoofdstukken, gevonden: {base['hoofdstukken (##)']}")
+    print("Opbouw van alle talen gelijk:", ", ".join(f"{k} {v}" for k, v in base.items()))
+
+
 def main() -> None:
     (ROOT / "index.html").write_text(HOME, encoding="utf-8")
     (ROOT / "404.html").write_text(NOT_FOUND, encoding="utf-8")
+    built_by_lang = {}
     for lang in LANGS:
         built = build(lang)
+        built_by_lang[lang] = built
         if "--check" in sys.argv:
             check(lang, built)
+    if "--check" in sys.argv:
+        check_parity(built_by_lang)
     print("Klaar: index.html, 404.html en", ", ".join(c["out"] for c in LANGS.values()))
 
 

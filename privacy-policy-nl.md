@@ -1,6 +1,6 @@
 # Privacybeleid Party Island
 
-**Laatst bijgewerkt: 3 november 2026**
+**Laatst bijgewerkt: 8 december 2026**
 
 Welkom bij Party Island!
 
@@ -32,17 +32,20 @@ Afhankelijk van het spel bewaren we lokaal gegevens zoals:
 
 - Spelersnamen en teamindelingen.
 - Spelinstellingen en voorkeuren.
+- De taal van de app en, per speler, de taal voor de spelinhoud (zie hoofdstuk 2.4).
 - Scores, spelresultaten en statistieken.
 - Eerdere spelresultaten voor Island Legends en de Wall of Fame.
 - Welke vragen, woorden, stellingen en muzieknummers uit het spel al eerder aan bod kwamen.
+- Wanneer de huidige speelsessie begon en wanneer er voor het laatst is gespeeld (zie hoofdstuk 2.5).
+- Welke seizoensberichten (Island Post) je al hebt gelezen.
 - Of je aankopen hebt gedaan, zodat betaalde onderdelen beschikbaar blijven.
-- Je keuze over gebruiksstatistieken en de willekeurige analytics-ID's die dit toestel heeft gebruikt (zie hoofdstuk 3 en 8).
+- Je keuze over gebruiksstatistieken en de willekeurige analyticsidentifiers die dit toestel heeft gebruikt (zie hoofdstuk 3 en 8).
 
 Woorden, antwoorden en andere invoer tijdens een potje worden niet in de lokale opslag van de app bewaard. Ze worden alleen tijdens het potje gebruikt.
 
 Deze informatie wordt gebruikt om de spellen te laten functioneren, scores te berekenen, resultaten terug te tonen en het spelen bij een volgend bezoek gemakkelijker te maken.
 
-Deze gegevens blijven op je eigen apparaat. We versturen ze niet naar PostHog of naar een eigen Party Island-server.
+Deze gegevens blijven op je eigen apparaat. We versturen ze niet naar PostHog of naar een eigen Party Island-server. Op deze regel zijn twee uitzonderingen, alleen als je toestemming hebt gegeven voor gebruiksstatistieken: de willekeurige analyticsidentifier (zie hoofdstuk 3) en de spelnaam waaruit de taal van de app is af te leiden (zie hoofdstuk 2.4).
 
 ### 2.2 Foto's en deelkaarten
 
@@ -67,7 +70,7 @@ Houd rekening met de privacy van andere personen op groepsfoto's. Vraag hun toes
 
 ### 2.3 Gebruik van Spotify
 
-Het muziekspel Beatwave maakt gebruik van links naar nummers op Spotify.
+Het muziekspel DJ Flamingo (Beatwave) maakt gebruik van links naar nummers op Spotify.
 
 Wanneer je in Party Island op een muzieklink drukt, wordt de officiële Spotify-app of website geopend.
 
@@ -87,11 +90,35 @@ Je vindt dat op:
 
 https://www.spotify.com/legal/privacy-policy/
 
-## 3. Privacyvriendelijke gebruiksstatistieken
+### 2.4 Taalinstellingen
+
+Party Island is beschikbaar in het Nederlands en het Engels. Je kiest de taal van de app via **Taal** in de app: Automatisch (de taal van je toestel), Nederlands of English.
+
+Je kunt ook spelen met een groep waarin Nederlands- en Engelstaligen samen spelen. Daarvoor kun je per speler een taal kiezen. De spelinhoud, zoals vragen, volgt dan de taal van de speler of het team dat aan de beurt is.
+
+Daarbij geldt:
+
+- De taal van de app en de taal per speler worden alleen lokaal op je toestel opgeslagen.
+- We versturen de taal van de app en de taal per speler niet als afzonderlijke gegevens naar PostHog of naar een eigen Party Island-server.
+- De taal per speler wordt nooit verstuurd.
+- Als je toestemming hebt gegeven voor gebruiksstatistieken, kan de taalinstelling van je toestel worden meegestuurd als technisch gegeven (zie hoofdstuk 3).
+- Als je toestemming hebt gegeven voor gebruiksstatistieken, sturen we bij het kiezen van een spel de naam van het spel mee. Bij drie spellen is dat de naam in de taal van de app (bijvoorbeeld Wijze Schildpad of Turtle Trivia). Daaruit is de taal van de app af te leiden.
+
+### 2.5 Speelsessies
+
+Island Legends toont naast de All-time-stand ook de stand van de huidige speelsessie.
+
+Na acht uur zonder spelactiviteit begint automatisch een nieuwe speelsessie. Je kunt ook zelf een nieuwe sessie starten. Het starten en afronden van spellen telt als spelactiviteit. Het openen van de app of het bekijken van Island Legends telt niet mee.
+
+Hiervoor bewaart de app lokaal wanneer de huidige sessie begon en wanneer er voor het laatst is gespeeld. Deze gegevens blijven op je toestel.
+
+Een nieuwe speelsessie betekent niet dat er gegevens worden verwijderd. Alleen de sessiestand begint opnieuw. Spelersprofielen, eerdere spelresultaten, All-time-statistieken, Island Legends en de Wall of Fame blijven bewaard.
+
+## 3. Privacyvriendelijke, pseudonieme gebruiksstatistieken
 
 We willen Party Island steeds leuker en gebruiksvriendelijker maken.
 
-Daarom gebruiken we, uitsluitend nadat je hiervoor toestemming hebt gegeven, PostHog om beperkte gebruiksstatistieken te verzamelen.
+Daarom gebruiken we, uitsluitend nadat je hiervoor toestemming hebt gegeven, PostHog om beperkte, pseudonieme gebruiksstatistieken te verzamelen.
 
 ### Wat meten we?
 
@@ -113,6 +140,7 @@ We meten bijvoorbeeld:
 We versturen via onze productanalytics geen:
 
 - Spelersnamen of teamnamen.
+- De taal die per speler is gekozen.
 - Ingevoerde woorden of persoonlijke antwoorden.
 - Groepsfoto's of andere afbeeldingen.
 - Inhoud van victory cards.
@@ -123,11 +151,13 @@ We gebruiken geen automatische schermopnames of sessieopnames voor deze statisti
 
 ### Technische gegevens
 
-Voor de statistieken gebruikt PostHog een willekeurige identifier waarmee het gebruik van hetzelfde toestel over meerdere speelsessies kan worden herkend.
+Voor de statistieken gebruikt PostHog een willekeurige analyticsidentifier waarmee het gebruik van hetzelfde toestel over meerdere speelsessies kan worden herkend.
 
 Daarnaast kunnen beperkte technische gegevens worden verwerkt, zoals de versie van de app, het type toestel, het besturingssysteem, de taal, tijdzone en schermkenmerken.
 
-Hoewel we geen namen aan deze gegevens koppelen, kan een willekeurige toestelidentifier volgens privacywetgeving nog steeds als persoonsgegeven gelden.
+We koppelen geen namen aan deze gegevens. Toch zijn de statistieken pseudoniem en niet anoniem: met de willekeurige analyticsidentifier blijft hetzelfde toestel over meerdere speelsessies herkenbaar. Een willekeurige analyticsidentifier kan volgens privacywetgeving daarom nog steeds als persoonsgegeven gelden.
+
+De taal van de app en de taal per speler versturen we niet als afzonderlijke gegevens. Wat er wel met taal te maken heeft, staat in hoofdstuk 2.4.
 
 ### Waar worden de gegevens verwerkt?
 
@@ -149,7 +179,7 @@ De ingestelde bewaartermijn is **12 maanden**.
 
 ### Jij bepaalt of we mogen meten
 
-Bij het eerste gebruik vragen we of je wilt helpen door privacyvriendelijke gebruiksstatistieken toe te staan.
+Bij het eerste gebruik vragen we of je wilt helpen door privacyvriendelijke, pseudonieme gebruiksstatistieken toe te staan.
 
 Je kunt kiezen tussen toestaan en weigeren.
 
@@ -163,7 +193,7 @@ Je kunt contact met ons opnemen als je wilt dat we eerder verzamelde gegevens on
 
 ## 4. In-app aankopen
 
-Party Island kan optionele betaalde onderdelen aanbieden, zoals extra muziekpakketten voor Beatwave.
+Party Island kan optionele betaalde onderdelen aanbieden, zoals extra muziekpakketten voor DJ Flamingo (Beatwave).
 
 Aankopen verlopen via de officiële betaalsystemen van Apple of Google.
 
@@ -221,6 +251,8 @@ Wanneer je per e-mail contact met ons opneemt, gebruiken we de gegevens in je be
 
 Spelersnamen, instellingen, resultaten en andere lokale spelgegevens blijven op je toestel staan totdat je ze via de beschikbare verwijderfuncties wist, de appgegevens verwijdert of de app verwijdert.
 
+Het automatisch beginnen van een nieuwe speelsessie na acht uur zonder spelactiviteit verwijdert geen gegevens (zie hoofdstuk 2.5).
+
 **Foto's**
 
 Foto's in de Wall of Fame blijven lokaal bewaard totdat je ze verwijdert. Voor tijdelijke bestanden geldt wat in hoofdstuk 2.2 staat.
@@ -246,13 +278,33 @@ Via de beschikbare functies van Party Island kun je onder meer:
 - Lokale spelgegevens wissen.
 - De toestemming voor gebruiksstatistieken aanpassen of intrekken.
 
-Het lokaal wissen van gegevens verwijdert niet automatisch eerder verzamelde analyticsgegevens bij PostHog. Ook je aankopen, je geluidsinstelling en je keuze over gebruiksstatistieken blijven na Alles wissen bewaard.
+Met **Alles wissen** verwijder je op dit toestel:
+
+- Spelers en teams, inclusief de taal per speler.
+- Alle spelresultaten, zowel van de huidige speelsessie als All-time, en de gegevens over speelsessies.
+- De Wall of Fame, inclusief foto's en favorieten.
+- Tijdelijke foto- en deelbestanden die de app zelf heeft aangemaakt.
+- Wat de app onthoudt over eerder gespeelde vragen, woorden, stellingen en muzieknummers, en welke seizoensberichten je al hebt gelezen.
+
+Na Alles wissen blijven bewaard:
+
+- Je aankopen.
+- Je geluidsinstelling.
+- De taal van de app.
+- Je keuze over gebruiksstatistieken.
+- De lijst met willekeurige analyticsidentifiers die dit toestel eerder heeft gebruikt (hooguit de laatste vijf), zodat je daarna nog een verwijderverzoek kunt doen.
+
+Als je toestemming hebt gegeven voor gebruiksstatistieken, krijgt dit toestel na Alles wissen een nieuwe willekeurige analyticsidentifier.
+
+Het lokaal wissen van gegevens verwijdert niet automatisch eerder verzamelde analyticsgegevens bij PostHog.
 
 Wil je inzage in, correctie van of verwijdering van persoonsgegevens die wij verwerken? Neem dan contact op via:
 
 **partyislandnl@gmail.com**
 
-Om eerder verzamelde analyticsgegevens te kunnen vinden, hebben we de willekeurige analyticsidentifier van je toestel nodig. Die vind je in de app onder Gegevens beheren, Analyticsgegevens verwijderen. Daar kun je hem kopiëren en een e-mail laten voorbereiden. De app stuurt zelf niets; jij verstuurt de e-mail.
+Om eerder verzamelde analyticsgegevens te kunnen vinden, hebben we de willekeurige analyticsidentifier van je toestel nodig. Die vind je in de app onder **Gegevens beheren**, **Analyticsgegevens verwijderen**. Daar kun je hem kopiëren en een e-mail laten voorbereiden. De app stuurt zelf niets; jij verstuurt de e-mail.
+
+Het voorbereide e-mailbericht is momenteel in het Nederlands opgesteld. Je kunt ons ook in het Engels schrijven.
 
 Omdat Party Island zonder gebruikersaccount werkt, kunnen we mogelijk niet altijd vaststellen welke gegevens bij een specifieke persoon horen.
 
@@ -276,6 +328,8 @@ Een verzoek kun je sturen naar **partyislandnl@gmail.com**.
 Je hebt ook het recht om een klacht in te dienen bij de Autoriteit Persoonsgegevens:
 
 https://autoriteitpersoonsgegevens.nl
+
+Daarnaast kun je een klacht indienen bij een andere bevoegde toezichthoudende autoriteit, in het bijzonder in de EU-lidstaat waar je gewoonlijk verblijft, waar je werkt of waar de vermeende inbreuk heeft plaatsgevonden.
 
 ## 10. Gebruik door kinderen en jongeren
 
